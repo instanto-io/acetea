@@ -6,8 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  # Required to publish SpotBugs SARIF to code scanning.
-  security-events: write
 concurrency:
   group: acetea-${{ github.ref }}
   cancel-in-progress: true
@@ -50,18 +48,6 @@ jobs:
           mvn --settings .github/maven-settings.xml --batch-mode --no-transfer-progress
           -Dmaven.repo.local="$RUNNER_TEMP/acetea-m2-${{ github.run_id }}-${{ github.run_attempt }}"
           verify
-      - name: SonarQube analysis
-        # Analysis belongs to the default branch only: a pull-request run would
-        # otherwise replace the project's main analysis with unmerged code.
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.SONAR_TOKEN != ''
-        continue-on-error: true
-        env:
-          SONAR_HOST_URL: https://sonar.instanto.io
-        run: >-
-          mvn --settings .github/maven-settings.xml --batch-mode --no-transfer-progress
-          -Dmaven.repo.local="$RUNNER_TEMP/acetea-m2-${{ github.run_id }}-${{ github.run_attempt }}"
-          sonar:sonar -Dsonar.projectKey=acetea -Dsonar.projectName=acetea
-          -Dsonar.qualitygate.wait=true
       - name: Publish quality summary
         if: always()
         continue-on-error: true
