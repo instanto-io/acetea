@@ -27,12 +27,12 @@ compiler; they provide the same packages and API.
 
 The canonical sources use GWT widgets, DOM types, `ScriptInjector`, JSNI and
 JsInterop callbacks. The TeaVM build generates native bindings through the shared
-source adapter and uses the GWT compatibility layer. Native overlay adaptation
-belongs to that shared layer, rather than a separate AceTea implementation.
+source adapter and GWT compatibility layer.
+
 The coordinates use the current alpha snapshot, which can be installed from
-source. Maven Central publication is planned. The artifact keeps its AceGWT name
-to ease migration.
-Do not include both this library and the original AceGWT classes.
+source; Maven Central publication is planned. The artifact keeps its AceGWT name
+to ease migration. Do not include both this library and the original AceGWT
+classes.
 
 The dependency includes `acetea-webjar`, containing Ace's JavaScript, modes,
 themes, snippets, extensions and workers. Serve its `META-INF/resources/`
@@ -204,13 +204,12 @@ exercise the same showcase paths on GWT 2.13.1 and TeaVM in Chromium and WebKit.
 
 The port preserves the upstream packages and most method shapes. Source
 compatibility is partial; a successful showcase build does not establish every
-legacy use case. `AceRange` remains a GWT overlay type; the TeaVM source adapter
-supplies its native wrapper. Arbitrary overlay casts on TeaVM are not supported.
-Dedicated Java APIs for independent sessions, code lenses, inline ghost text,
-diff views and arbitrary extensions are not implemented. `unwrapEditor()` gives
-advanced integrations a `JavaScriptObject` handle for the native editor on either
-compiler. This replaces the alpha's earlier TeaVM-specific `JSObject` return type. Not every bundled mode or
-extension has been tested.
+legacy use case. `AceRange` remains a GWT overlay type, with a native wrapper
+supplied by the TeaVM source adapter. Independent sessions, code lenses, inline
+ghost text, diff views and arbitrary extensions have no dedicated Java API.
+`unwrapEditor()` gives advanced integrations a `JavaScriptObject` handle for the
+native editor on either compiler. Not every bundled mode or extension has been
+tested.
 
 ## Build
 
